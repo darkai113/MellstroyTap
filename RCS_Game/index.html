@@ -1042,6 +1042,7 @@ html, body {
       <button class="collection-tab" id="tabArmy" onclick="switchCollection('army')">АРМИЯ</button>
       <button class="collection-tab" id="tabVerx" onclick="switchCollection('verx')">ВЕРХНИЙ НОВГОРОД</button>
       <button class="collection-tab" id="tabZhyr" onclick="switchCollection('zhyr')">ЖЫРИКИ</button>
+      <button class="collection-tab" id="tabKotorybi" onclick="switchCollection('kotorybi')">КОТОРЫБЫ</button>
     </div>
     <div class="skins-grid" id="skinsGrid"></div>
     <button class="menu-btn" onclick="closeSkins()" style="margin-top:15px;">← НАЗАД</button>
@@ -2143,6 +2144,7 @@ function switchCollection(name) {
   if (name === 'army') document.getElementById('tabArmy').classList.add('active');
   if (name === 'verx') document.getElementById('tabVerx').classList.add('active');
   if (name === 'zhyr') document.getElementById('tabZhyr').classList.add('active');
+  if (name === 'kotorybi') document.getElementById('tabKotorybi').classList.add('active');
   const act = document.querySelector('.collection-tab.active');
   if (act) act.scrollIntoView({ inline: 'center', block: 'nearest' });
   renderSkins();
