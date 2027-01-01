@@ -1264,6 +1264,11 @@ function nyTick() {
 
   const active = isNySeasonActive();
   document.body.classList.toggle('ny-season', active);
+  const annLatest = ANNOUNCEMENTS[0];
+  if (annLatest && data.seenAnnounce !== annLatest.version && !cutscenePlaying) {
+    data.seenAnnounce = annLatest.version; saveData();
+    showAchievementPopup(annLatest.banner || 'logo.png', annLatest.title, '📢');
+  }
 
   if (isNewYearStarted()) {
     if (!data.nyAchievementShown) {
