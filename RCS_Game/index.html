@@ -1265,7 +1265,8 @@ function nyTick() {
   const active = isNySeasonActive();
   document.body.classList.toggle('ny-season', active);
   const annLatest = ANNOUNCEMENTS[0];
-  if (annLatest && data.seenAnnounce !== annLatest.version && !cutscenePlaying) {
+  const annPopupBusy = document.getElementById('achievement').classList.contains('show');
+  if (data.nyAchievementShown && annLatest && data.seenAnnounce !== annLatest.version && !cutscenePlaying && !annPopupBusy) {
     data.seenAnnounce = annLatest.version; saveData();
     showAchievementPopup(annLatest.banner || 'logo.png', annLatest.title, '📢');
   }
